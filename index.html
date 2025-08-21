@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Your Source for Breaking News</title>
+    <link rel="stylesheet" href="/src/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold text-blue-600">NewsHub</h1>
+                    <span class="ml-2 text-sm text-gray-500 font-bold">Breaking News</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="font-bold nav-link text-blue-600 border-b-2 border-blue-600" data-page="home">Home</a>
+                    <a href="#sports" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="sports">Sports</a>
+                    <a href="#technology" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="technology">Technology</a>
+                    <a href="#politics" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="politics">Politics</a>
+                    <a href="#entertainment" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="entertainment">Entertainment</a>
+                    <a href="#archive" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="archive">Archive</a>
+                    <a href="#about" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="about">About</a>
+                    <a href="#contact" class="font-bold nav-link text-gray-600 hover:text-blue-600" data-page="contact">Contact</a>
+                </nav>
+                <button class="md:hidden text-gray-600" id="mobile-menu-btn" onclick="toggleMobileMenu()"> >
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block nav-link text-blue-600" data-page="home">Home</a>
+                <a href="#sports" class="block nav-link text-gray-600" data-page="sports">Sports</a>
+                <a href="#technology" class="block nav-link text-gray-600" data-page="technology">Technology</a>
+                <a href="#politics" class="block nav-link text-gray-600" data-page="politics">Politics</a>
+                <a href="#entertainment" class="block nav-link text-gray-600" data-page="entertainment">Entertainment</a>
+                <a href="#archive" class="block nav-link text-gray-600" data-page="archive">Archive</a>
+                <a href="#about" class="block nav-link text-gray-600" data-page="about">About</a>
+                <a href="#contact" class="block nav-link text-gray-600" data-page="contact">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Home Page -->
+        <div id="home-page" class="page-content">
+            <!-- Breaking News Banner -->
+            <div class="bg-blue-600 text-white p-4 rounded-lg mb-8">
+                <div class="flex items-center">
+                    <span class="bg-white text-blue-600 px-3 py-1 rounded font-bold text-sm mr-4">BREAKING</span>
+                    <p class="text-lg">Major breakthrough in renewable energy technology announced</p>
+                </div>
+            </div>
+
+            <!-- Featured Article -->
+            <div class="mb-12">
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="/assets/AI.png" alt="Featured News" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Technology</span>
+                        <h2 class="text-3xl font-bold text-gray-900 mt-4 mb-3">Revolutionary AI Breakthrough Changes Everything</h2>
+                        <p class="text-gray-600 text-lg mb-4">Scientists at leading tech companies announce a major breakthrough in artificial intelligence that could revolutionize how we interact with technology...</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <img src="/assets/panha.jpg" alt="Author" class="w-10 h-10 rounded-full mr-3  ">
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-900">Mao Noah</p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            <button class="text-blue-600 hover:text-blue-800 font-semibold " onclick="showArticle('Revolutionary AI Breakthrough Changes Everything')">Read More </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest News Grid -->
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Latest News</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- News Card 1 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/sport.png" alt="Sports News" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Sports</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">Championship Finals Set for This Weekend</h4>
+                        <p class="text-gray-600 text-sm mb-3">The most anticipated sports event of the year is finally here...</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">4 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('Championship Finals Set for This Weekend')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/parliament.png" alt="Politics News" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Politics</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">New Climate Policy Announced</h4>
+                        <p class="text-gray-600 text-sm mb-3">Government unveils comprehensive environmental protection plan...</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">6 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('New Climate Policy Announced')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/entertainment.png" alt="#" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-2.5 py-0.5 rounded">Entertainment</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">The Best Movie Breaks Records in China</h4>
+                        <p class="text-gray-600 text-sm mb-3">A new Chinese animated film has broken multiple box office records...</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">8 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('The Best Movie Breaks Records in China')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 4 -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/cambodia.png" alt="#" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Hot News</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">Cambodia and Thailand  agree to 'immediate ceasefire'</h4>
+                        <p class="text-gray-600 text-sm mb-3">After five days of fighting at their border killed at least 33 people and displaced tens of thousands.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">6 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('Cambodia and Thailand  agree to immediate ceasefire')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 5 -->
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/weather.png" alt="Politics News" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Weather</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">Scientist warns more powerful solar eruptions could hit Earth in 2025</h4>
+                        <p class="text-gray-600 text-sm mb-3">Strong solar storm, experts have warned more powerful eruptions could continue to strike until 2025....</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">6 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('Scientist warns more powerful solar eruptions could hit Earth in 2025')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- News Card 6 -->
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <img src="/assets/local.png" alt="Politics News" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Local News</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-2 mb-2">Cambodia blasts Thailand’s plan to sue, arrest its top leaders</h4>
+                        <p class="text-gray-600 text-sm mb-3">Synopsis: Cambodia says the plan violates sovereignty that threatens the July ceasefire and bilateral relations....</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">6 hours ago</span>
+                            <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold" onclick="showArticle('Cambodia blasts Thailand’s plan to sue, arrest its top leaders')">Read More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Pages -->
+        <div id="sports-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Sports News</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/football.png" alt="Football" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Football</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Season Playoffs Begin Next Month</h3>
+                        <p class="text-gray-600 mb-4">Teams prepare for the most competitive playoff season in years...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Season Playoffs Begin Next Month')">Read Full Article </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/basketball.png" alt="Basketball" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Basketball</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Draft Lottery Results Announced</h3>
+                        <p class="text-gray-600 mb-4">Surprising outcomes shake up team strategies for next season...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Draft Lottery Results Announced')">Read Full Article </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="technology-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Technology News</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/computing.png" alt="Tech" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Innovation</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Quantum Computing Milestone Reached</h3>
+                        <p class="text-gray-600 mb-4">Researchers achieve new record in quantum computational power...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Quantum Computing Milestone Reached')">Read Full Article </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/iphone17.png" alt="Mobile" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Mobile</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Next-Gen Smartphone Features Leaked</h3>
+                        <p class="text-gray-600 mb-4">Upcoming device promises revolutionary camera technology...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Next-Gen Smartphone Features Leaked')">Read Full Article </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="politics-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Political News</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/parliament.png" alt="Politics" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Policy</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Healthcare Reform Bill Passes Committee</h3>
+                        <p class="text-gray-600 mb-4">Landmark legislation moves forward after heated debate...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Healthcare Reform Bill Passes Committee')">Read Full Article </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/voter.png" alt="Election" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Elections</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Voter Registration Hits Record High</h3>
+                        <p class="text-gray-600 mb-4">Democracy thrives as citizen participation reaches new levels...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Voter Registration Hits Record High')">Read Full Article </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="entertainment-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Entertainment News</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/oscar.png" alt="Movies" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-2.5 py-0.5 rounded">Movies</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Award Season Predictions Released</h3>
+                        <p class="text-gray-600 mb-4">Critics weigh in on this year's most promising films...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Award Season Predictions Released')">Read Full Article </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img src="/assets/weekend.png" alt="Music" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <span class="bg-pink-100 text-pink-800 text-xs font-semibold px-2.5 py-0.5 rounded">Music</span>
+                        <h3 class="text-xl font-bold text-gray-900 mt-3 mb-2">Music Festival Lineup Announced</h3>
+                        <p class="text-gray-600 mb-4">Star-studded roster promises unforgettable summer experience...</p>
+                        <button class="text-blue-600 hover:text-blue-800 font-semibold" onclick="showArticle('Music Festival Lineup Announced')">Read Full Article </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Archive Page -->
+        <div id="archive-page" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">News Archive</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div class="md:col-span-3">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Browse by Date</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">August 2025</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">July 2025</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">June 2025</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">May 2025</a></li>
+                        </ul>
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 mt-6">Browse by Category</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">Sports (45)</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">Technology (38)</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">Politics (29)</a></li>
+                            <li><a href="#" class="text-blue-600 hover:text-blue-800">Entertainment (52)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="md:col-span-9">
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Technology</span>
+                                    <h4 class="text-lg font-bold text-gray-900 mt-2">AI Revolution in Healthcare</h4>
+                                    <p class="text-gray-600 text-sm mt-1">August 10, 2025</p>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold ml-4">Read</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <span class="bg-green-100 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded">Sports</span>
+                                    <h4 class="text-lg font-bold text-gray-900 mt-2">Olympic Records Broken</h4>
+                                    <p class="text-gray-600 text-sm mt-1">August 8, 2025</p>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold ml-4">Read</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-start">
+                                <div class="flex-1">
+                                    <span class="bg-purple-100 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded">Politics</span>
+                                    <h4 class="text-lg font-bold text-gray-900 mt-2">Trade Agreement Signed</h4>
+                                    <p class="text-gray-600 text-sm mt-1">August 5, 2025</p>
+                                </div>
+                                <button class="text-blue-600 hover:text-blue-800 text-sm font-semibold ml-4">Read</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about-page" class="page-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">About NewsHub</h2>
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Mission</h3>
+                    <p class="text-gray-600 text-lg mb-6">
+                        NewsHub is dedicated to delivering accurate, timely, and comprehensive news coverage across all major categories. We believe in the power of informed citizens and strive to provide the information you need to stay connected with the world.
+                    </p>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Team</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <img src="/assets/panha.jpg" alt="Editor" class="w-24 h-24 overflow-hidden rounded-full mx-auto mb-4">
+                            <h4 class="text-lg font-bold text-gray-900">Mao sopanha</h4>
+                            <p class="text-gray-600">Editor-in-Chief</p>
+                        </div>
+                        <div class="text-center">
+                            <img src="/assets/tong.jpg" alt="Reporter" class="w-24 h-24 rounded-full mx-auto mb-4">
+                            <h4 class="text-lg font-bold text-gray-900">Sitheng Kimtong</h4>
+                            <p class="text-gray-600">Senior Reporter</p>
+                        </div>
+                        <div class="text-center">
+                            <img src="/assets/yorn.png" alt="Tech Editor" class="w-24 h-24 rounded-full mx-auto mb-4">
+                            <h4 class="text-lg font-bold text-gray-900">Lo sayorn</h4>
+                            <p class="text-gray-600">Technology Editor</p>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                    <p class="text-gray-600">
+                        <strong>Address:</strong> 2004 Street, Sen Sok, Phnom Penh<br>
+                        <strong>Phone:</strong> (+855)71 986 691 9<br>
+                        <strong>Email:</strong> NewsHub7777@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900 mb-8">Contact Us</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Get in Touch</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your Email">
+                            </div>
+                            <div>
+                                <label for="text" class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                <select name="text" id="text" class=" w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 "   >
+                                    <option value="general">General Inquiry</option>
+                                    <option value="News">News Tip</option>
+                                    <option value="tech">Technical Issue</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="area" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea name="area" id="area" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500  "></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="text-gray-900 font-medium">Address</p>
+                                    <p class="text-gray-600">2004 Street, Sen Sok, Phnom Penh</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="text-gray-900 font-medium">Phone</p>
+                                    <p class="text-gray-600">(+855)71 986 691 9</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="text-gray-900 font-medium">Email</p>
+                                    <p class="text-gray-600">NewsHub7777@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-blue-600 mr-3"></i>
+                                <div>
+                                    <p class="text-gray-900 font-medium">Opening Time</p>
+                                    <p class="text-gray-600">Mon-Fri: 9AM-6PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Individual Article Page -->
+        <div id="article-page" class="page-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <button onclick="goBack()" class="mb-6 text-blue-600 hover:text-blue-800 font-semibold flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to News
+                </button>
+                <article class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <img id="article-image" src="/assets/news.png" alt="Article Image" class="w-full h-64 object-cover">
+                    <div class="p-8">
+                        <span id="article-category" class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded">Technology</span>
+                        <h1 id="article-title" class="text-4xl font-bold text-gray-900 mt-4 mb-4">Article Title</h1>
+                        <div class="flex items-center mb-6">
+                            <img src="/assets/panha.jpg" alt="Author" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="text-lg font-semibold text-gray-900">Mao Noah</p>
+                                <p class="text-gray-500">Senior Technology Reporter</p>
+                                <p class="text-sm text-gray-500">Published 2 hours ago</p>
+                            </div>
+                        </div>
+                        <div id="article-content" class="prose prose-lg text-gray-700">
+                            <p class="mb-4">This is where the full article content would appear. In a real news website, this would contain the complete story with multiple paragraphs, quotes, and detailed information about the topic.</p>
+                            <p class="mb-4">The article would be properly formatted with headings, subheadings, and well-structured content that provides comprehensive coverage of the news story.</p>
+                            <p class="mb-4">Additional paragraphs would continue the story, providing context, expert opinions, and relevant background information to help readers fully understand the news event.</p>
+                        </div>
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">Share this article</h3>
+                            <div class="flex space-x-4">
+                                <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                                    <i class="fab fa-facebook-f mr-2"></i>Facebook
+                                </button>
+                                <button class="bg-blue-400 text-white px-4 py-2 rounded hover:bg-blue-500">
+                                    <i class="fab fa-twitter mr-2"></i>Twitter
+                                </button>
+                                <button class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">
+                                    <i class="fab fa-linkedin mr-2"></i>LinkedIn
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">NewsHub</h3>
+                    <p class="text-gray-400 mb-4">Your trusted source for breaking news and in-depth reporting across all major categories.</p>
+                    
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#sports" class="hover:text-white">Sports</a></li>
+                        <li><a href="#technology" class="hover:text-white">Technology</a></li>
+                        <li><a href="#politics" class="hover:text-white">Politics</a></li>
+                        <li><a href="#entertainment" class="hover:text-white">Entertainment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white">About Us</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                        <li><a href="#archive" class="hover:text-white">Archive</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 NewsHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        let currentPage = 'home';
+        let previousPage = 'home';
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Navigation link functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                showPage(page);
+            });
+        });
+
+        // Show specific page
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(pageContent => {
+                pageContent.classList.add('hidden');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById(page + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                previousPage = currentPage;
+                currentPage = page;
+            }
+
+            // Update navigation
+            updateNavigation(page);
+
+            // Hide mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Update navigation active state
+        function updateNavigation(activePage) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const page = link.getAttribute('data-page');
+                if (page === activePage) {
+                    link.classList.remove('text-gray-600');
+                    link.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+                } else {
+                    link.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                    link.classList.add('text-gray-600');
+                }
+            });
+        }
+
+        // Show individual article
+        function showArticle(title) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(pageContent => {
+                pageContent.classList.add('hidden');
+            });
+
+            // Show article page
+            const articlePage = document.getElementById('article-page');
+            articlePage.classList.remove('hidden');
+
+            // Update article content
+            document.getElementById('article-title').textContent = title;
+            
+            // Store previous page for back navigation
+            previousPage = currentPage;
+            currentPage = 'article';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Go back to previous page
+        function goBack() {
+            showPage(previousPage);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+
+        // Handle footer navigation
+        document.querySelectorAll('footer a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('href').substring(1);
+                if (page) {
+                    showPage(page);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
